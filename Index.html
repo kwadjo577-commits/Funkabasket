@@ -211,18 +211,26 @@ const engine = new Engine(GODOT_CONFIG);
 	let statusMode = '';
 
 	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+    if (statusMode === mode || !initializing) {
+        return;
+    }
+
+    if (mode === 'hidden') {
+        statusOverlay.style.display = 'none';
+        initializing = false;
+        return;
+    }
+
+    statusOverlay.style.display = 'flex';
+    statusOverlay.style.visibility = 'visible';
+
+    statusProgress.style.display =
+        mode === 'progress' ? 'block' : 'none';
+
+    statusNotice.style.display =
+        mode === 'notice' ? 'block' : 'none';
+
+    statusMode = mode;
 	}
 
 	function setStatusNotice(text) {
